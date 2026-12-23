@@ -12,11 +12,53 @@ npx serve .
 
 > ملاحظة: كل السكربتات من نوع `classic scripts` (وليست ES Modules)، لذلك تعمل حتى عند فتح الملف مباشرة عبر `file://` بدون سيرفر.
 
+## النشر على GitHub Pages
+
+الموقع ثابت بالكامل (بدون بناء)، وكل المسارات فيه نسبية. ملفات النشر (`.github/workflows/pages.yml` و`.nojekyll` وهذا الملف) يجب أن تكون مُرفوعة (committed ومُدفوعة) على فرع `main` حتى يعمل النشر.
+
+### نوع الموقع: Project site أم User site؟
+
+**الإعداد الحالي ينشر الموقع كـ Project site** لأن اسم المستودع هو `Portfolio-`:
+
+| اسم المستودع | الرابط | النوع |
+|---|---|---|
+| `Portfolio-` (الحالي) | `https://mohamedroushdy1.github.io/Portfolio-/` | Project site |
+| `mohamedroushdy1.github.io` | `https://mohamedroushdy1.github.io/` | User site (بدون اسم مستودع) |
+
+للحصول على موقع User site على `https://mohamedroushdy1.github.io/` مباشرةً:
+
+1. أعد تسمية المستودع من **Settings → General → Repository name** إلى `mohamedroushdy1.github.io` (يجب أن يكون المستودع العام/الافتراضي هو `mohamedroushdy1.github.io` وأن يكون الكود على الفرع `main`).
+2. ادفع commit جديدًا إلى `main` أو شغّل الـ Workflow يدويًا من تبويب **Actions → Deploy to GitHub Pages → Run workflow** (`workflow_dispatch`).
+3. لا تحتاج إلى تعديل أي مسار داخل الموقع ولا داخل الـ Workflow — جميع المسارات نسبية والـ Workflow يعمل مع الحالتين.
+
+### النشر التلقائي (مُعدّ مسبقًا)
+
+يوجد Workflow جاهز في `.github/workflows/pages.yml` ينشر الموقع عند كل `push` على فرع `main`. الـ Workflow لا يرفع جذر المستودع كما هو، بل ينسخ ملفات الموقع فقط (`index.html`, `css`, `js`, `assets`, `.nojekyll`) إلى مجلد `_site` ثم يرفعه، حتى لا تُنشر أي ملفات محلية متجاهَلة في `.gitignore`.
+
+خطوات التشغيل لأول مرة (مرة واحدة فقط):
+
+1. **قبل أي push:** من صفحة المستودع على GitHub افتح **Settings → Pages**، وتحت **Build and deployment → Source** اختر **GitHub Actions** (وليس Deploy from a branch). هذه الخطوة ضرورية أولًا؛ إذا اشتغل الـ Workflow قبل تفعيل Pages ستفشل خطوة *Configure Pages* برسالة `Get Pages site failed`.
+2. ارفع الملفات: `git add .github .nojekyll README.md index.html css js assets .gitignore && git commit -m "Add GitHub Pages deployment" && git push -u origin main`.
+   > لا تستخدم `git add -A` حتى لا تُضاف ملفات محلية متجاهَلة (مثل `.zero-ide/` أو `tmp_capture/` أو الملف العارض `!(k`).
+3. انتظر انتهاء التشغيل من تبويب **Actions** (خطوة *Deploy to GitHub Pages*). إن كان الـ Workflow قد اشتغل قبل تفعيل Pages وفشل، أعد تشغيله من تبويب **Actions → Deploy to GitHub Pages → Re-run jobs** أو شغّله يدويًا (**Run workflow**).
+
+### بديل بدون Actions
+
+من **Settings → Pages** اختر **Deploy from a branch** ثم الفرع `main` والمجلد `/(root)` ثم Save. ملف `.nojekyll` موجود لتخطي معالجة Jekyll. (هذا الخيار يدوي: لا يحتاج إلى Actions، لكنه ينشر عند كل push على الفرع المختار).
+
+### ملاحظات
+
+- لا توجد متغيرات بيئة أو أسرار (Secrets) مطلوبة.
+- الصور بصيغة WebP ومجلداتها لا تبدأ بشرطة سفلية `_`، لذا لا تتأثر بأي تحويل.
+- الاعتماد الخارجي الوحيد هو خط Cairo من Google Fonts (HTTPS) ويعمل على Pages.
+
 ## هيكلة المشروع
 
 ```
 .
 ├── index.html                 # الهيكل (HTML) فقط + وسوم التحميل + حارس منع وميض الثيم
+├── .nojekyll                  # تخطي معالجة Jekyll (للنشر من الفرع)
+├── .github/workflows/pages.yml # نشر تلقائي على GitHub Pages عند كل push على main
 ├── README.md
 ├── css/                       # التنسيقات مقسّمة حسب القسم (تُحمَّل بنفس ترتيب الكاسكيد)
 │   ├── tokens.css             # متغيرات التصميم: الألوان، الخطوط، المسافات، الوضع الداكن/الفاتح
