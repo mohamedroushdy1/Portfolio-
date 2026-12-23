@@ -1,0 +1,41 @@
+/* ============================================================
+   Codra — Shared section layout & headings
+   Source: index.html (styles split by section)
+   ============================================================ */
+
+/* ============================================================
+   Sections Common
+   ============================================================ */
+section.block {
+  padding: 76px 0;
+  scroll-margin-top: calc(var(--nav-height) + 14px);
+}
+
+.section-head {
+  margin-bottom: 38px;
+  max-width: 640px;
+}
+
+.section-kicker {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}

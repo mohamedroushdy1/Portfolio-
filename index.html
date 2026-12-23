@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codra — محمد رشدي | مطور تطبيقات موبايل وسطح مكتب</title>
+  <meta name="description" content="Codra بواسطة محمد رشدي — مطور تطبيقات موبايل (Flutter & Dart) وسطح مكتب (Electron) بخبرة تزيد عن 4 سنوات، وصانع ZERO IDE وتطبيقات مدعومة بالذكاء الاصطناعي." />
+  <meta name="theme-color" content="#070d19" id="metaThemeColor" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Codra" />
+  <meta property="og:title" content="Codra — محمد رشدي | مطور تطبيقات موبايل وسطح مكتب" />
+  <meta property="og:description" content="تطوير تطبيقات موبايل (Flutter & Dart / Firebase / Supabase) وبرامج سطح مكتب وأدوات ذكاء اصطناعي مثل ZERO IDE وKitchen Keys وRivo." />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Codra — by Mohamed Roushdy | Mobile & Desktop App Developer" />
+  <meta name="twitter:description" content="Flutter & Dart mobile apps, Electron desktop software, and AI-powered developer tools including ZERO IDE, Kitchen Keys, and Rivo." />
+
+  <!-- Inline SVG Favicon (Codra Brand Mark) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Webfonts (graceful fallback to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohamed Roushdy",
+    "alternateName": "محمد رشدي",
+    "brand": {
+      "@type": "Brand",
+      "name": "Codra"
+    },
+    "jobTitle": "Mobile & Desktop App Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tanta",
+      "addressCountry": "EG"
+    },
+    "sameAs": [
+      "https://github.com/mohamedroushdy1",
+      "https://www.linkedin.com/in/mohamed-roushdy-2727a1343"
+    ]
+  }
+  </script>
+
+  <!-- Prevent theme/language flash before first paint -->
+  <script>
+    (function () {
+      var lang = 'ar';
+      var theme = 'dark';
+      try {
+        var savedLang = window.localStorage.getItem('codra-lang');
+        if (savedLang === 'en' || savedLang === 'ar') lang = savedLang;
+        var savedTheme = window.localStorage.getItem('codra-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (e) {}
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      root.setAttribute('data-theme', theme);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#070d19' : '#f6f9fd');
+    })();
+  </script>
+
+  <!-- Styles: loaded in cascade order (tokens -> base -> components -> sections -> responsive) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/metrics.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/services.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/stack.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+</head>
+<body>
+  <a href="#top" class="skip-link" data-i18n="skipToContent">انتقل إلى المحتوى الرئيسي</a>
+  <div class="ambient-top" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Codra Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="codraGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="10" fill="url(#codraGrad)"/>
+          <path d="M25.5 13.5C23.9 11.9 21.8 11 19.5 11C14.8 11 11 14.8 11 19.5C11 24.2 14.8 28 19.5 28C21.8 28 23.9 27.1 25.5 25.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M26.5 17L29.5 19.5L26.5 22" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Codra</span>
+          <span class="brand-sub" data-i18n="brandSub">بواسطة محمد رشدي</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#projects" data-i18n="navProjects">الأعمال</a>
+        <a href="#stack" data-i18n="navStack">الخبرات التقنية</a>
+        <a href="#contact" data-i18n="navContact">تواصل معي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="التبديل إلى اللغة الإنجليزية">
+          <span id="langLabel">EN</span>
+        </button>
+        <button id="themeToggle" class="ctrl-btn icon-only" type="button" aria-label="التبديل إلى الوضع الفاتح" aria-pressed="false">
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" class="ctrl-btn icon-only mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="region" aria-label="Mobile Navigation">
+      <a href="#services" data-i18n="navServices">الخدمات</a>
+      <a href="#projects" data-i18n="navProjects">الأعمال</a>
+      <a href="#stack" data-i18n="navStack">الخبرات التقنية</a>
+      <a href="#contact" data-i18n="navContact">تواصل معي</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-line" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">Codra — محمد رشدي</span>
+          </div>
+          <h1 data-i18n="heroTitle">مطور تطبيقات موبايل وسطح مكتب</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            أصمم وأبني برمجيات عملية، سريعة، وسهلة الاستخدام للأفراد والشركات — من الفكرة الأولية حتى منتج متكامل يعمل بكفاءة على الموبايل والكمبيوتر.
+          </p>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span data-i18n="location">طنطا، مصر</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+              <span data-i18n="expBadge">4 سنوات خبرة عملية</span>
+            </span>
+          </div>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">استعرض الأعمال</a>
+            <a href="https://wa.me/201065809310" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <span data-i18n="ctaWhatsapp">تواصل عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Code Showcase Frame -->
+        <div class="workspace-frame" aria-label="Codra Software Architecture Preview">
+          <div class="workspace-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>codra.config.js</span>
+            <span>UTF-8</span>
+          </div>
+          <div class="workspace-body">
+            <div class="code-line"><span class="ln">1</span><span><span class="tok-kw">const</span> codra = {</span></div>
+            <div class="code-line"><span class="ln">2</span><span>&nbsp;&nbsp;founder: <span class="tok-str">'Mohamed Roushdy'</span>,</span></div>
+            <div class="code-line"><span class="ln">3</span><span>&nbsp;&nbsp;location: <span class="tok-str">'Tanta, Egypt'</span>,</span></div>
+            <div class="code-line"><span class="ln">4</span><span>&nbsp;&nbsp;experienceYears: <span class="tok-num">4</span>,</span></div>
+            <div class="code-line"><span class="ln">5</span><span>&nbsp;&nbsp;mobile: [<span class="tok-str">'Flutter'</span>, <span class="tok-str">'Dart'</span>, <span class="tok-str">'Firebase'</span>, <span class="tok-str">'Supabase'</span>],</span></div>
+            <div class="code-line"><span class="ln">6</span><span>&nbsp;&nbsp;flagship: <span class="tok-str">'ZERO IDE v1.0.0'</span>,</span></div>
+            <div class="code-line"><span class="ln">7</span><span>&nbsp;&nbsp;<span class="tok-fn">focus</span>: () =&gt; <span class="tok-str">'Speed · Cost · Quality'</span></span></div>
+            <div class="code-line"><span class="ln">8</span><span>};</span></div>
+            <div class="code-line"><span class="ln">9</span><span><span class="tok-cmt">// Ready to ship your next product</span></span></div>
+          </div>
+          <div class="workspace-status">
+            <span class="status-pill">● Ready</span>
+            <span>Mobile &amp; Desktop Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip (Arabic defaults match initial lang="ar") -->
+    <div class="metrics-strip">
+      <div class="container metrics-grid">
+        <div>
+          <div class="metric-val"><span class="ltr-num" data-i18n="metric1Val">4+</span></div>
+          <div class="metric-label" data-i18n="metric1Label">سنوات خبرة في تطوير البرمجيات</div>
+        </div>
+        <div>
+          <div class="metric-val" data-i18n="metric2Val">موبايل وكمبيوتر</div>
+          <div class="metric-label" data-i18n="metric2Label">تطوير تطبيقات متعددة المنصات</div>
+        </div>
+        <div>
+          <div class="metric-val" data-i18n="metric3Val">مرونة تقنية</div>
+          <div class="metric-label" data-i18n="metric3Label">اختيار اللغة والأداة الأنسب لكل مشروع</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="servicesKicker">ما أقدمه</div>
+          <h2 class="section-title" data-i18n="servicesTitle">حلول برمجية واضحة ومبنية لتدوم</h2>
+          <p class="section-desc" data-i18n="servicesDesc">أركز على جودة التنفيذ وسهولة الاستخدام بحيث يفهم العميل والمستخدم النهائي قيمة البرنامج من أول لحظة.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h3 class="service-title" data-i18n="srv1Title">تطبيقات الموبايل</h3>
+            <p class="service-desc" data-i18n="srv1Desc">تصميم وتطوير تطبيقات هاتف سريعة وسلسة تناسب متطلبات عملك وتقدم تجربة مستخدم واضحة واحترافية.</p>
+          </article>
+
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3 class="service-title" data-i18n="srv2Title">برامج سطح المكتب</h3>
+            <p class="service-desc" data-i18n="srv2Desc">بناء برامج كمبيوتر متكاملة عالية الأداء لأغراض الإدارة والإنتاجية والأدوات التقنية باستخدام أحدث الأطر.</p>
+          </article>
+
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+            </div>
+            <h3 class="service-title" data-i18n="srv3Title">تكامل الذكاء الاصطناعي وأدوات المطورين</h3>
+            <p class="service-desc" data-i18n="srv3Desc">دمج نماذج الذكاء الاصطناعي بذكاء داخل البرامج مع موازنة دقيقة بين التكلفة والسرعة والحفاظ على جودة النتائج.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="block" style="padding-top: 20px;">
+      <div class="container">
+        <div class="projects-toolbar">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div class="section-kicker" data-i18n="projectsKicker">المشاريع</div>
+            <h2 class="section-title" data-i18n="projectsTitle">أبرز الأعمال</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="تصفية المشاريع">
+            <button class="filter-tab active" role="tab" aria-selected="true" aria-controls="projectsContainer" data-filter="all" type="button" data-i18n="filterAll">الكل</button>
+            <button class="filter-tab" role="tab" aria-selected="false" aria-controls="projectsContainer" data-filter="desktop" type="button" data-i18n="filterDesktop">كمبيوتر</button>
+            <button class="filter-tab" role="tab" aria-selected="false" aria-controls="projectsContainer" data-filter="mobile" type="button" data-i18n="filterMobile">موبايل</button>
+          </div>
+        </div>
+
+        <div id="projectsContainer" role="tabpanel" aria-live="polite"></div>
+
+        <div class="more-projects-note">
+          <span data-i18n="moreProjectsText">يوجد المزيد من المشاريع التي يتم تجهيزها وإضافتها تباعاً هنا — يمكنك أيضاً متابعة أحدث الأعمال مباشرة على GitHub.</span>
+          <a href="https://github.com/mohamedroushdy1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack / Technical Capabilities -->
+    <section id="stack" class="block" style="padding-top: 20px;">
+      <div class="container">
+        <div class="stack-card">
+          <div>
+            <div class="section-kicker" data-i18n="stackKicker">القدرات التقنية</div>
+            <h2 class="stack-highlight" data-i18n="stackTitle">مرونة تقنية عالية في اختيار الأداة الأنسب</h2>
+            <p class="stack-text" data-i18n="stackDesc">
+              لا أعتمد على أداة واحدة لكل مشكلة — بل أختار اللغة والتقنية الأنسب لطبيعة كل مشروع لتحقيق أعلى أداء وأسهل صيانة وأقل تكلفة تشغيل.
+            </p>
+          </div>
+          <div class="capabilities-grid">
+            <span class="cap-pill featured">Flutter</span>
+            <span class="cap-pill featured">Dart</span>
+            <span class="cap-pill featured">Firebase</span>
+            <span class="cap-pill featured">Supabase</span>
+            <span class="cap-pill featured">JavaScript</span>
+            <span class="cap-pill featured">Electron</span>
+            <span class="cap-pill featured">Python</span>
+            <span class="cap-pill featured">Monaco Editor</span>
+            <span class="cap-pill" data-i18n="cap1">تطوير تطبيقات الموبايل</span>
+            <span class="cap-pill" data-i18n="cap2">تطبيقات سطح المكتب</span>
+            <span class="cap-pill" data-i18n="cap3">تكامل نماذج الذكاء الاصطناعي</span>
+            <span class="cap-pill" data-i18n="cap4">تصميم واجهات وتجربة مستخدم (UI/UX)</span>
+            <span class="cap-pill" data-i18n="cap5">بناء أدوات المطورين</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="block" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="contactKicker">تواصل معي</div>
+          <h2 class="section-title" data-i18n="contactTitle">هل أنت مستعد لتنفيذ فكرتك القادمة؟</h2>
+          <p class="section-desc" data-i18n="contactDesc">إذا كانت لديك فكرة تطبيق موبايل أو برنامج كمبيوتر أو ترغب في تطوير نظام قائم، تواصل معي مباشرة وسأرد عليك في أقرب وقت.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <a class="contact-card-link" href="https://wa.me/201065809310" target="_blank" rel="noopener noreferrer">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <div class="contact-meta">
+                <div class="contact-label" data-i18n="lblWhatsapp">واتساب</div>
+                <div class="contact-value">+20 106 580 9310</div>
+              </div>
+            </a>
+            <button type="button" class="copy-btn" data-copy="+201065809310" data-i18n="copyBtn" aria-label="نسخ رقم واتساب">نسخ</button>
+          </div>
+
+          <div class="contact-card">
+            <a class="contact-card-link" href="mailto:ma307555@gmail.com">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="contact-meta">
+                <div class="contact-label" data-i18n="lblEmail">البريد الإلكتروني</div>
+                <div class="contact-value">ma307555@gmail.com</div>
+              </div>
+            </a>
+            <button type="button" class="copy-btn" data-copy="ma307555@gmail.com" data-i18n="copyBtn" aria-label="نسخ البريد الإلكتروني">نسخ</button>
+          </div>
+
+          <div class="contact-card">
+            <a class="contact-card-link" href="https://github.com/mohamedroushdy1" target="_blank" rel="noopener noreferrer">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <div class="contact-label">GitHub</div>
+                <div class="contact-value">github.com/mohamedroushdy1</div>
+              </div>
+            </a>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted); flex-shrink: 0;" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </div>
+
+          <div class="contact-card">
+            <a class="contact-card-link" href="https://www.linkedin.com/in/mohamed-roushdy-2727a1343" target="_blank" rel="noopener noreferrer">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value">Mohamed Roushdy</div>
+              </div>
+            </a>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted); flex-shrink: 0;" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Codra</strong> — <span data-i18n="footerBy">بواسطة محمد رشدي</span></div>
+      <div data-i18n="footerLoc">طنطا، مصر</div>
+    </div>
+  </footer>
+
+  <!-- Scripts: classic scripts, loaded in dependency order -->
+  <script src="js/data/i18n.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/theme.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render/projects.js"></script>
+  <script src="js/render/i18n.js"></script>
+  <script src="js/render/theme.js"></script>
+  <script src="js/ui/menu.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

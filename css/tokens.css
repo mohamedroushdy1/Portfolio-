@@ -1,0 +1,80 @@
+/* ============================================================
+   Codra — Design tokens & theme palettes (dark / light)
+   Source: index.html (styles split by section)
+   ============================================================ */
+
+/* ============================================================
+   Codra Visual Identity — Blue Palette (WCAG AA Dark & Light)
+   ============================================================ */
+:root {
+  --font-sans: 'Cairo', 'Tajawal', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --container: 1120px;
+  --nav-height: 70px;
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  --bg: #070d19;
+  --bg-elevated: #0c1527;
+  --card: #0f1b31;
+  --card-hover: #13223d;
+  --border: #1d2f52;
+  --border-strong: #2a4475;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #8ea3c4;
+  /* Lightened primary for text/icons/chips (6.76:1+ on dark card) */
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  /* Deeper primary for filled buttons with white ink (5.17:1 & 6.70:1) */
+  --primary-btn: #2563eb;
+  --primary-btn-hover: #1d4ed8;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --primary-ink: #ffffff;
+  --accent: #38bdf8;
+  --accent-soft: rgba(14, 165, 233, 0.14);
+  --nav-bg: rgba(7, 13, 25, 0.85);
+  --ide-bg: #08101f;
+  --ide-chrome: #0d182d;
+  --ide-line: #18294a;
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+  --success: #34d399;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --focus-ring: #93c5fd;
+}
+
+html[data-theme="light"] {
+  --bg: #f6f9fd;
+  --bg-elevated: #edf3fb;
+  --card: #ffffff;
+  --card-hover: #f8fbff;
+  --border: #dce6f5;
+  --border-strong: #b8cceb;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #5b708f;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-btn: #1d4ed8;
+  --primary-btn-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.08);
+  --primary-ink: #ffffff;
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --nav-bg: rgba(246, 249, 253, 0.88);
+  --ide-bg: #0b1526;
+  --ide-chrome: #112038;
+  --ide-line: #1e3358;
+  --shadow-lg: 0 24px 60px -22px rgba(15, 23, 42, 0.18);
+  --shadow-md: 0 10px 28px -14px rgba(29, 78, 216, 0.14);
+  --success: #047857;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --focus-ring: #1d4ed8;
+}
